@@ -1,0 +1,6 @@
+{
+  "name": "agy-hud",
+  "displayName": "AGY HUD (Android Offline)",
+  "description": "Pakiet projektu AGY HUD: natywna aplikacja Android (Kotlin/Compose) wyświetlacza przeziernego HUD z wysokościomierzem SRTM i offline map-matchingiem GraphHopper.",
+  "version": "1.0.0"
+}

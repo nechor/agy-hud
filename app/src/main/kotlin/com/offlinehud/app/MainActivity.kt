@@ -107,9 +107,9 @@ class MainActivity : ComponentActivity(), LocationListener {
             if (now - lastLocationTime > 2000L) {
                 speed.value = 0.0
                 speedHistory.add(0f)
-                if (speedHistory.size > 25) speedHistory.removeAt(0)
+                if (speedHistory.size > 125) speedHistory.removeAt(0)
                 speedColorHistory.add(Color(0xFF00F0FF))
-                if (speedColorHistory.size > 25) speedColorHistory.removeAt(0)
+                if (speedColorHistory.size > 125) speedColorHistory.removeAt(0)
             }
             gpsTimeoutHandler.postDelayed(this, 1000L)
         }
@@ -359,11 +359,11 @@ class MainActivity : ComponentActivity(), LocationListener {
 
         // Log history for charts
         speedHistory.add(currentSpeedKmh.toFloat())
-        if (speedHistory.size > 25) speedHistory.removeAt(0)
+        if (speedHistory.size > 125) speedHistory.removeAt(0)
 
         val elevVal = elev ?: 0.toShort()
         elevationHistory.add(elevVal.toFloat())
-        if (elevationHistory.size > 25) elevationHistory.removeAt(0)
+        if (elevationHistory.size > 125) elevationHistory.removeAt(0)
 
         // Calculate bearing based on traveled points history (minimum 3 km/h to filter GPS noise)
         if (currentSpeedKmh > 3.0) {
@@ -457,7 +457,7 @@ class MainActivity : ComponentActivity(), LocationListener {
             Color(0xFF00F0FF)
         }
         speedColorHistory.add(pointColor)
-        if (speedColorHistory.size > 25) speedColorHistory.removeAt(0)
+        if (speedColorHistory.size > 125) speedColorHistory.removeAt(0)
     }
 
     private fun calculateBearing(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
@@ -1985,7 +1985,7 @@ fun SteppedNeonChart(
                     color = segmentColor,
                     start = Offset(prevX, prevY),
                     end = Offset(x, prevY),
-                    strokeWidth = 2.dp.toPx(),
+                    strokeWidth = 0.4.dp.toPx(),
                     cap = StrokeCap.Round
                 )
 
@@ -1994,7 +1994,7 @@ fun SteppedNeonChart(
                     color = segmentColor,
                     start = Offset(x, prevY),
                     end = Offset(x, y),
-                    strokeWidth = 2.dp.toPx(),
+                    strokeWidth = 0.4.dp.toPx(),
                     cap = StrokeCap.Round
                 )
             }

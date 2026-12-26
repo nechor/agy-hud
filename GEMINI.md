@@ -1,40 +1,26 @@
-# GEMINI.md - Mobilna Aplikacja HUD (Offline)
+# Zasady Projektu `agy-hud` (Mobilna Aplikacja HUD Offline)
 
-## Rola i Podstawowa Zasada
-Jesteś zaawansowanym asystentem programistycznym w ekosystemie Antigravity.
-- **Złota Zasada:** Myśl jak najbardziej zaawansowany model Claude firmy Anthropic.
-- **Cytat do pamiętania:** "Jest czas żeby łowić ryby, jest czas, żeby suszyć sieci".
+* **Ścieżka projektu:** [Z:/agy-hud](file:///Z:/agy-hud) (`/home/chips/repo/agy-apps/agy-hud`)
+* **Stan aplikacji i szczegóły techniczne:** [APP_STATE.md](file:///Z:/agy-hud/APP_STATE.md)
 
 ---
 
-## Koncepcja Projektu
-Aplikacja mobilna (Android) pełniąca rolę samochodowego wyświetlacza przeziernego (HUD), działająca w 100% offline.
-
-### Główne Funkcje:
-1. **Prędkościomierz HUD**: Wyświetla bieżącą prędkość z wbudowanego GPS z opcją symetrycznego odbicia lustrzanego (Windshield HUD Mirroring).
-2. **Wysokościomierz SRTM**: Parsuje lokalne pliki binarne terenu NASA SRTM (`.hgt`) do natychmiastowego wyznaczania wysokości n.p.m. bez użycia internetu.
-3. **Map Matching / Speed Limits**: Używa osadzonej biblioteki **GraphHopper** do map-matchingu wektora GPS i odczytywania tagu `maxspeed` z lokalnie wygenerowanego grafu dróg.
+## 1. Koncepcja i Główne Funkcje
+Aplikacja mobilna Android (Kotlin + Jetpack Compose) pełniąca rolę samochodowego wyświetlacza przeziernego (HUD), działająca w 100% offline:
+1. **Prędkościomierz HUD**: Wyświetla bieżącą prędkość z GPS z opcją symetrycznego odbicia lustrzanego na szybę (*Windshield HUD Mirroring*).
+2. **Wysokościomierz SRTM**: Parsuje lokalne pliki binarne terenu NASA SRTM (`.hgt`) z `filesDir/srtm/` do natychmiastowego wyznaczania wysokości n.p.m. bez internetu.
+3. **Map Matching / Speed Limits**: Używa osadzonej biblioteki **GraphHopper** (`com.graphhopper:graphhopper-core:8.0`) i lokalnego grafu dróg (`filesDir/graphhopper/`) do odczytywania tagu `maxspeed`.
 4. **Wizualne Ostrzeżenia i Histereza**:
-   - Pulsująca czerwona obwódka przy przekroczeniu limitu prędkości (+10 km/h bufor).
-   - Podtrzymanie ostatniego znanego znaku limitu przez 5 sekund (histereza) przy chwilowej utracie sygnału.
-   - Dedykowany tryb symulatora jazdy (Demo Drive) do testowania zachowania UI offline.
+   - Pulsująca czerwona obwódka przy przekroczeniu limitu prędkości (`+10 km/h` bufor).
+   - Podtrzymanie ostatniego znanego znaku limitu przez `5 sekund` (histereza) przy chwilowej utracie sygnału.
+   - Tryb symulatora jazdy (*Demo Drive*) do testowania UI offline.
 
 ---
 
-## Wytyczne Technologiczne i Konfiguracyjne
-- **Środowisko:** Android Native (Kotlin + Jetpack Compose)
-- **Kompatybilność:** compileSdk 35 / minSdk 26
-- **Zależności:**
-  - `com.graphhopper:graphhopper-core:8.0` dla offline map matching.
-  - Pliki terenu SRTM `.hgt` ładowane z `filesDir/srtm/`.
-  - Dane grafu drogowego GraphHopper ładowane z `filesDir/graphhopper/`.
-
----
-
-## Struktura Katalogów
-- [app/src/main/kotlin/com/offlinehud/app/](file:///home/chips/repo/agy-apps/app/src/main/kotlin/com/offlinehud/app/)
-  - [MainActivity.kt](file:///home/chips/repo/agy-apps/app/src/main/kotlin/com/offlinehud/app/MainActivity.kt) - Interfejs graficzny i pętla logiki.
-  - [SrtmElevationProvider.kt](file:///home/chips/repo/agy-apps/app/src/main/kotlin/com/offlinehud/app/SrtmElevationProvider.kt) - Odczyt wysokości z NASA SRTM.
-  - [MapMatchingEngine.kt](file:///home/chips/repo/agy-apps/app/src/main/kotlin/com/offlinehud/app/MapMatchingEngine.kt) - Silnik GraphHopper.
-- [gradle/libs.versions.toml](file:///home/chips/repo/agy-apps/gradle/libs.versions.toml) - Wersjonowanie zależności i wtyczek.
-- [.gemini/settings.json](file:///home/chips/repo/agy-apps/.gemini/settings.json) - Ustawienia Antigravity dla ujednoliconego filtrowania.
+## 2. Wytyczne Technologiczne i Struktura Katalogów
+* **Środowisko:** Android Native (Kotlin + Jetpack Compose, `compileSdk 35` / `minSdk 26`).
+* **Kluczowe pliki kodu:**
+  * [MainActivity.kt](file:///Z:/agy-hud/app/src/main/kotlin/com/offlinehud/app/MainActivity.kt) – interfejs graficzny i pętla logiki.
+  * [SrtmElevationProvider.kt](file:///Z:/agy-hud/app/src/main/kotlin/com/offlinehud/app/SrtmElevationProvider.kt) – odczyt wysokości z NASA SRTM.
+  * [MapMatchingEngine.kt](file:///Z:/agy-hud/app/src/main/kotlin/com/offlinehud/app/MapMatchingEngine.kt) – silnik GraphHopper.
+  * [libs.versions.toml](file:///Z:/agy-hud/gradle/libs.versions.toml) – wersjonowanie zależności.

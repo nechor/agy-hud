@@ -8,3 +8,5 @@ scratch/
 .idea/
 *.iml
 .DS_Store
+
+map-compiler/.gradle/

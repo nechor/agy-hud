@@ -1,6 +1,6 @@
 # Zasady Projektu `agy-hud` (Mobilna Aplikacja HUD Offline)
 
-* **Ścieżka projektu:** [Z:/agy-hud](file:///Z:/agy-hud) (`/home/chips/repo/agy-apps/agy-hud`)
+* **Ścieżka projektu:** [Z:/agy-hud](file:///Z:/agy-hud) (`/home/chips/repo/agy/agy-hud`)
 * **Stan aplikacji i szczegóły techniczne:** [APP_STATE.md](file:///Z:/agy-hud/APP_STATE.md)
 
 ---

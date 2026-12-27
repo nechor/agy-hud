@@ -13,5 +13,5 @@ Stosuj tę procedurę podczas pracy nad projektem [Z:/agy-hud](file:///Z:/agy-hu
 
 ## Krok 2: Kompilacja i Testowanie
 1. Budowanie projektu na serwerze wykonuj przez SSH:
-   `ssh ubuntu-server-cable "cd /home/chips/repo/agy-apps/agy-hud && ./gradlew assembleDebug"`
+   `ssh ubuntu-server-cable "cd /home/chips/repo/agy/agy-hud && ./gradlew assembleDebug"`
 2. Przy zmianach w kompilatorze map sprawdź katalog `Z:\agy-hud\map-compiler\`.
